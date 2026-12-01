@@ -1,5 +1,54 @@
 # NASA post generator
 
+Ask Claude for a post about the latest space news, and get back a draft for X
+with two alternatives and a link to the source article.
+
+This is a remote [MCP](https://modelcontextprotocol.io) server written in Python
+and deployed to AWS. Claude calls its `create_post` tool; the server reads a news
+feed, extracts the article and uses Claude Haiku to write the post. It never
+posts to X: a person checks the text and posts it.
+
+**What it demonstrates**
+
+- **An MCP server** with structured output, usable remotely or on one machine.
+- **Locked-down access:** API Gateway accepts requests only from Anthropic's
+  published addresses, and tool calls also need a Cognito sign-in.
+- **Cost controls:** gateway rate limits, a $5 monthly budget that switches the
+  server off, and a script to switch it off by hand.
+- **Infrastructure as code** with AWS CDK in Python (Lambda, API Gateway,
+  Cognito, Budgets, SNS).
+- **Guardrails on model output:** length counted as X counts it, no web
+  addresses from the model, retries, and article text treated as untrusted.
+- **Tests** that run without network access or API calls.
+
+```
+Claude -> API Gateway (address check, sign-in) -> Lambda (MCP server)
+                                                    |-> news feeds and articles
+                                                    |-> Anthropic API
+```
+
+**Status:** news posts work, and Claude can connect to the deployed server. Not
+built yet: post history, other post types (including pictures), quality
+evaluations and automatic deployment from GitHub.
+
+## Getting a post from Claude
+
+This needs the server deployed (see Deploying) and added to Claude as a custom
+connector, using your own OAuth client from the Cognito user pool. Then ask in a
+normal chat:
+
+> Use nasa-post-generator to write a post about the latest space news.
+
+You can name a tone, a source or both:
+
+> Use nasa-post-generator to write a snarky post from Universe Today.
+
+The tone defaults to informative, and the source is picked at random from
+`core/sources.yaml`. The tool returns the post, alternatives, article link and
+character count. If `text_source` is `feed_summary`, the full article could not
+be read, so check the post against the link. Each request uses the server's
+Anthropic key.
+
 ## Switch the deployed server off or on
 
 ```sh
@@ -10,13 +59,6 @@ scripts/server.sh status
 
 Needs the AWS CLI, signed in to the account it is deployed in. Off means the
 server runs for no one; the gateway and sign-in stay in place.
-
-A remote MCP server that writes X posts about space news. It never posts to X:
-it returns text, and a person posts it.
-
-**Status:** the MCP server, with one tool (`create_post`), is deployed to AWS
-behind API Gateway and Cognito sign-in. Connecting from Claude is not yet
-confirmed. Automatic deployment from GitHub is not set up.
 
 ## How a news post is written
 
