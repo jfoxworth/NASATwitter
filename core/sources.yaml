@@ -1,0 +1,20 @@
+# News sources. To add one, add a name and an RSS/Atom feed URL.
+sources:
+  - name: NASA
+    feed: https://www.nasa.gov/news-release/feed/
+  - name: SpaceNews
+    feed: https://spacenews.com/feed/
+  - name: Spaceflight Now
+    feed: https://spaceflightnow.com/feed/
+  - name: Ars Technica Space
+    feed: https://arstechnica.com/space/feed/
+  - name: Space.com
+    feed: https://www.space.com/feeds/all
+  - name: Universe Today
+    feed: https://www.universetoday.com/feed/
+  - name: NASASpaceflight
+    feed: https://www.nasaspaceflight.com/feed/
+  - name: Sky & Telescope
+    feed: https://skyandtelescope.org/astronomy-news/feed/
+  - name: Planetary Society
+    feed: https://www.planetary.org/rss/articles

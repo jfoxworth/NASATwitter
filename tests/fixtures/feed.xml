@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Example</title>
+<item><title>Older story</title><link>https://example.com/older</link>
+<pubDate>Mon, 02 Nov 2026 10:00:00 GMT</pubDate><description>Old.</description></item>
+<item><title>Newer &amp; better story</title><link>https://example.com/newer</link>
+<pubDate>Tue, 03 Nov 2026 10:00:00 GMT</pubDate>
+<description><![CDATA[<p>A <b>new</b> thing.</p>]]></description></item>
+<item><title>Bad link</title><link>javascript:alert(1)</link></item>
+</channel></rss>
