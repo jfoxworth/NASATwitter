@@ -1,7 +1,12 @@
-"""The local MCP server.  Usage: python -m server.app"""
+"""The local MCP server.
+
+python -m server.app --stdio   Claude starts it and talks to it directly
+python -m server.app           listens on this computer only, for testing
+"""
 
 import os
 import sys
+from pathlib import Path
 
 from mcp.server import MCPServer
 
@@ -11,6 +16,8 @@ from server.tools import register_tools
 # Local only until the endpoint has protection of its own.
 HOST = "127.0.0.1"
 PORT = 8000
+# Found by location, because Claude may start the server from any folder.
+ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 
 
 def build_server(**dependencies) -> MCPServer:
@@ -20,13 +27,15 @@ def build_server(**dependencies) -> MCPServer:
 
 
 def main() -> int:
-    load_env_file()
+    load_env_file(ENV_FILE)
     if not os.environ.get("ANTHROPIC_API_KEY"):
         print("Error: ANTHROPIC_API_KEY is not set. Add it to .env.", file=sys.stderr)
         return 1
-    build_server().run(
-        "streamable-http", host=HOST, port=PORT, stateless_http=True
-    )
+    server = build_server()
+    if "--stdio" in sys.argv[1:]:
+        server.run("stdio")
+    else:
+        server.run("streamable-http", host=HOST, port=PORT, stateless_http=True)
     return 0
 
 

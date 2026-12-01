@@ -21,6 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=9"]
+infra = ["aws-cdk-lib>=2.278,<3", "constructs>=10"]
 
 [tool.setuptools]
 packages = ["core", "server"]
